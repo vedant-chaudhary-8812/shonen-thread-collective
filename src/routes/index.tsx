@@ -290,7 +290,7 @@ function About() {
   const founders = [
     { name: "Vedant Chaudhari", role: "Founder (Equal Partners)" },
     { name: "Taksh Patel", role: "Founder (Equal Partners)" },
-    { name: "Hiya", role: "Founder (Equal Partners)" },
+    { name: "Tirth Ghelani", role: "Founder (Equal Partners)" },
   ];
   return (
     <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 md:px-8">
@@ -299,11 +299,11 @@ function About() {
           <h2 className="text-2xl font-bold md:text-3xl">About Us</h2>
           <div className="mt-2 h-1 w-12 rounded bg-primary" />
           <p className="mt-6 leading-relaxed text-muted-foreground">
-            For You was founded by Vedant Chaudhari, Taksh Patel and Hiya — three friends and equal
-            partners who grew up on anime and could never find tees that felt truly theirs. So we
-            built a place where your favourite characters — or your own artwork — become a shirt
-            you're proud to wear. Every order is printed with care, because everything we make is
-            For You.
+            For You was founded by Vedant Chaudhari, Taksh Patel and Tirth Ghelani — three friends
+            and equal partners who grew up on anime and could never find tees that felt truly
+            theirs. So we built a place where your favourite characters — or your own artwork —
+            become a shirt you're proud to wear. Every order is printed with care, because
+            everything we make is For You.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
