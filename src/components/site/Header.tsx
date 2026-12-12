@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, ShoppingCart, X } from "lucide-react";
+import { Lock, Menu, Search, ShoppingCart, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "./Logo";
 import { useCart } from "@/lib/cart";
@@ -98,6 +98,13 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          <Link
+            to="/admin"
+            onClick={() => setMenu(false)}
+            className="flex items-center gap-2 border-t border-ink-foreground/10 pt-3 text-sm font-semibold text-ink-foreground/80"
+          >
+            <Lock className="h-4 w-4" /> Admin Login
+          </Link>
         </div>
       )}
     </header>
