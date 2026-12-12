@@ -92,7 +92,13 @@ function LoginForm() {
       const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (error) throw error;
     },
-    onError: () => toast.error("Wrong email or password"),
+    onError: (e) => {
+      const code = (e as { code?: string }).code;
+      if (code === "invalid_credentials") toast.error("Wrong email or password");
+      else if (code === "email_not_confirmed")
+        toast.error("This email is not confirmed yet in Supabase");
+      else toast.error(`Could not sign in: ${e instanceof Error ? e.message : "unknown error"}`);
+    },
   });
   return (
     <div className="mx-auto max-w-sm px-4 py-24">
