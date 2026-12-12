@@ -44,6 +44,12 @@ export function Footer() {
         </div>
         <div className="mt-6 flex flex-col items-center gap-2 border-t border-ink-foreground/10 pt-4 text-[11px] text-ink-foreground/70 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} For You. All rights reserved.</span>
+          <Link
+            to="/admin"
+            className="text-ink-foreground/50 underline-offset-2 hover:text-ink-foreground hover:underline"
+          >
+            Admin login
+          </Link>
           <span className="flex items-center gap-1">
             Wear What You Love <Heart className="h-3 w-3 fill-current" />
           </span>
