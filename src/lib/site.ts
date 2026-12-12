@@ -5,5 +5,5 @@ export const PHONE_TEL = "+919408299621";
 export const PHONES = [
   { name: "Vedant", display: "+91 94082 99621", tel: "+919408299621" },
   { name: "Taksh", display: "+91 90546 54506", tel: "+919054654506" },
-  { name: "Tirth", display: "+91 91044 55027", tel: "+919104455027" },
+  { name: "Hiya", display: "+91 91044 55027", tel: "+919104455027" },
 ];
