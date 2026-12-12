@@ -1,0 +1,1 @@
+Read and follow AGENTS.md in the repository root before making any change. It covers shipping every change (checks → Supabase migration → git push to main → Vercel deploys), security rules, payment safety, and what needs a grown-up's approval.
