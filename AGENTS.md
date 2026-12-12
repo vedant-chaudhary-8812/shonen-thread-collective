@@ -43,13 +43,24 @@ After **every** change the person asks for, finish the whole job yourself, in th
    ```
    Do this **before** pushing code that needs the new tables or columns.
 4. **Save and publish (GitHub + Vercel):**
+
    ```sh
    git add -A
    git status                    # read it: no .env, no secrets, no huge files
    git commit -m "Short description of the change"
    git push origin main
    ```
-   Pushing to `main` makes Vercel put the new version online automatically within about 1–3 minutes. If the Vercel CLI is linked, check it with `npx vercel ls` or open the Vercel dashboard.
+
+   If the Vercel project is connected to this GitHub repo, pushing to `main` puts the new version online automatically within about 1–3 minutes. Check with `npx vercel ls`: if no new deployment appeared after the push, publish it yourself:
+
+   ```sh
+   npx vercel deploy --prod --yes
+   ```
+
+   Then open https://shonen-thread-collective.vercel.app and check the change is live.
+
+   Environment variables (Supabase keys) are stored in Vercel, not in git. To change them, edit `.env` and run `powershell -ExecutionPolicy Bypass -File scripts\set-vercel-env.ps1` (it redeploys too).
+
 5. **Tell the person** in one or two simple sentences what changed and that it is live.
 
 Git rules: never `git push --force`, never rewrite history (`rebase`, `commit --amend` on pushed commits, `reset --hard` on pushed work), never delete branches you did not create. If a push is rejected, run `git pull --rebase origin main`, re-run the checks, then push.
