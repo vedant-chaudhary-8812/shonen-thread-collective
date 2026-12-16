@@ -68,7 +68,7 @@ export const createOrder = createServerFn({ method: "POST" })
       data.paymentMethod === "upi" && data.screenshot
         ? await uploadDataUrl(data.screenshot, `orders/${id}/payment`)
         : null;
-    const t = calcTotals(lines, data.gift);
+    const t = calcTotals(lines, false);
     const { error } = await supabaseAdmin.from("orders").insert({
       id,
       customer_name: data.name,

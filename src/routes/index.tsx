@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Gift,
   Heart,
   Instagram,
   Phone,
@@ -24,7 +23,6 @@ import { COLLECTIONS, type Collection } from "@/lib/catalog";
 import { EXTRA_DESIGNS } from "@/lib/catalog-designs";
 import { Crown } from "@/components/site/Logo";
 import { CollectionTShirt } from "@/components/site/CollectionTShirt";
-import { GIFT_PRICE, inr } from "@/lib/pricing";
 import { INSTAGRAM, INSTAGRAM_URL, PHONES } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -253,39 +251,6 @@ function Collections() {
   );
 }
 
-function Offer() {
-  return (
-    <section className="mx-auto max-w-7xl px-4 md:px-8">
-      <div className="relative overflow-hidden rounded-2xl bg-ink p-8 text-ink-foreground md:p-12">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-primary/30 blur-3xl" />
-        <div className="relative grid items-center gap-6 md:grid-cols-[auto_1fr_auto]">
-          <div className="grid h-20 w-20 place-items-center rounded-2xl bg-primary">
-            <Gift className="h-10 w-10" />
-          </div>
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-crown">
-              Extraordinary Offer
-            </p>
-            <h2 className="mt-2 text-2xl font-black md:text-4xl">
-              Pay just {inr(GIFT_PRICE)} extra & get a Surprise Gift!
-            </h2>
-            <p className="mt-2 text-sm text-ink-foreground/80">
-              Tick "Add a Surprise Gift" in your cart and the For You team packs something special
-              with your order.
-            </p>
-          </div>
-          <Link
-            to="/shop"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 font-semibold hover:bg-primary/90"
-          >
-            Grab the Offer <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function About() {
   const founders = [
     { name: "Vedant Chaudhari", role: "Founder (Equal Partners)" },
@@ -387,7 +352,6 @@ function Index() {
       <Hero />
       <Features />
       <Collections />
-      <Offer />
       <About />
       <WhyUs />
       <Contact />

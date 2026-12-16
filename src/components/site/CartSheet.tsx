@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Gift, Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
-import { FREE_SHIPPING_ABOVE, GIFT_PRICE, calcTotals, linePrice, inr } from "@/lib/pricing";
+import { FREE_SHIPPING_ABOVE, calcTotals, linePrice, inr } from "@/lib/pricing";
 import { TShirt } from "./TShirt";
 
 export function CartSheet() {
-  const { items, open, setOpen, setQty, remove, gift, setGift } = useCart();
-  const t = calcTotals(items, gift);
+  const { items, open, setOpen, setQty, remove } = useCart();
+  const t = calcTotals(items, false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent className="flex w-full flex-col sm:max-w-md">
@@ -64,27 +64,9 @@ export function CartSheet() {
                   </div>
                 </div>
               ))}
-              <label className="flex cursor-pointer items-start gap-3 rounded-lg border-2 border-dashed border-primary/50 bg-primary/5 p-3">
-                <input
-                  type="checkbox"
-                  checked={gift}
-                  onChange={(e) => setGift(e.target.checked)}
-                  className="mt-1 accent-[var(--primary)]"
-                />
-                <span className="text-sm">
-                  <span className="flex items-center gap-1 font-semibold">
-                    <Gift className="h-4 w-4 text-primary" /> Add a Surprise Gift (+
-                    {inr(GIFT_PRICE)})
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    A special surprise from the For You team, packed with your order.
-                  </span>
-                </span>
-              </label>
             </div>
             <div className="space-y-1.5 border-t pt-4 text-sm">
               <Row label="Subtotal" value={inr(t.subtotal)} />
-              {t.gift > 0 && <Row label="Surprise gift" value={inr(t.gift)} />}
               <Row label="Shipping" value={t.shipping === 0 ? "FREE" : inr(t.shipping)} />
               {t.shipping > 0 && (
                 <p className="text-xs text-muted-foreground">

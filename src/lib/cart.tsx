@@ -32,7 +32,6 @@ const KEY = "foryou-cart-v1";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [gift, setGift] = useState(false);
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -40,9 +39,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
-        const d = JSON.parse(raw) as { items?: CartItem[]; gift?: boolean };
+        const d = JSON.parse(raw) as { items?: CartItem[] };
         setItems(d.items ?? []);
-        setGift(!!d.gift);
       }
     } catch {
       /* ignore */
@@ -52,11 +50,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!loaded) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ items, gift }));
+      localStorage.setItem(KEY, JSON.stringify({ items }));
     } catch {
       /* storage full */
     }
-  }, [items, gift, loaded]);
+  }, [items, loaded]);
 
   const add: CartCtx["add"] = (item, options) => {
     setItems((prev) => {
@@ -83,8 +81,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider
       value={{
         items,
-        gift,
-        setGift,
+        gift: false,
+        setGift: () => {},
         add,
         open,
         setOpen,
@@ -95,7 +93,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
         remove: (key) => setItems((p) => p.filter((i) => i.key !== key)),
         clear: () => {
           setItems([]);
-          setGift(false);
         },
       }}
     >
